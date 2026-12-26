@@ -1,0 +1,23 @@
+﻿WINDOWS ACCEPTANCE CHECKLIST - run on target computer before submitting
+[ ] Extract ZIP, launch Start-Inventory.bat, login form opens.
+[ ] Wrong username/password rejected; admin/admin123 accepted.
+[ ] Initial products visible (8 sample records).
+[ ] Search by code P001, name Milk, category Food; clear search restores rows.
+[ ] Ctrl+N opens Add Product; required input validation shown.
+[ ] Add TEST01 with quantity 3, prices 10/15, today's added date, expiry +10 days.
+[ ] Duplicate TEST01 is rejected.
+[ ] Low stock filter includes TEST01; quantity highlighted.
+[ ] Expiry alerts filter includes TEST01; expiry highlighted.
+[ ] Double-click TEST01 opens populated edit screen.
+[ ] Update quantity to 12, confirm; low-stock result no longer includes TEST01.
+[ ] Cancel deletion (No) keeps record, then confirm deletion (Yes) removes record.
+[ ] Close/relaunch; persisted records load.
+[ ] In Access, open Data/Inventory.accdb, inspect Products and Users.
+[ ] Record actual 3-5 minute video and include the MP4.
+Note: test data expires relative to system date, so fixed sample dates age; TEST01 uses dates selected at recording time.
+
+Completed build-side checks:
+- Both Windows .NET Framework 4.8 executables compiled without errors.
+- Access V2010 (.accdb) database created and reopened; Products 8 rows / 9 columns, Users 1 row / 2 columns.
+- 10 C# alert logic assertions passed (zero/5/6 quantities, expired/today/30/31/null expiry and two labels).
+Not completed in Linux build environment: Windows GUI/ACE end-to-end test, actual student-operated video.
